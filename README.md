@@ -1,2 +1,2 @@
 # INSA
-## INSA (Intelligent Note Summarization Assistant)
+INSA (Intelligent Note Summarization Assistant)
