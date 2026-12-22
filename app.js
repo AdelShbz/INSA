@@ -52,8 +52,8 @@ app.put('/summ', async (req, res) => {
         const collection = database.collection('note');
         // const data = await collection.find({'_id': objId}).toArray();
         // data[0].text // --> Send text to a free text model and save it in the summ field
-        const summ = 'the summary of the text should be saved here.';
-        const keywords = 'Keywords should be stored here.'
+        const summ = 'the summary of the text should be saved here';
+        const keywords = 'Keywords should be stored here'
         const result = await collection.updateOne(
             { _id: objId },
             { $set: { summ: summ, keywords: keywords } }
