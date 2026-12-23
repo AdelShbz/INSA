@@ -32,7 +32,7 @@ async function summarizeText(text) {
                     2. Extract exactly three important keywords.
 
                     Instructions:
-                    - Write the summary in Persian.
+                    - Write the summary in the same language as the original text (e.g., if the text is in English, the summary should also be in English; apply this rule to all other languages).
                     - Preserve the main meaning of the original text.
                     - Do not add information that does not exist in the text.
                     - Keywords must represent the most important concepts.
