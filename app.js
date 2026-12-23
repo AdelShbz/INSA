@@ -131,6 +131,39 @@ app.put('/summ', async (req, res) => {
         res.send(err)
     }
 })
+
+async function testAI() {
+
+    try {
+
+        const text = `
+            Node.js is a JavaScript runtime environment
+            that allows developers to build server-side applications.
+
+            MongoDB is a NoSQL database that stores data
+            in flexible JSON-like documents.
+
+            Developers often use Node.js and MongoDB together
+            to build RESTful APIs and web applications.
+        `;
+
+        const result = await summarizeText(text);
+
+        console.log('Summary:');
+        console.log(result.summary);
+
+        console.log('Keywords:');
+        console.log(result.keywords);
+
+    } catch (err) {
+
+        console.error('AI Error:', err);
+
+    }
+}
+
+testAI();
+
 const port = process.env.PORT;
 app.listen(port, () => {
     console.log(`Server is running on port ${port}`);
