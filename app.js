@@ -113,6 +113,38 @@ app.post('/note', async (req, res) => {
         res.send(err)
     }
 })
+app.get('/note', async (req, res) => {
+    try{
+        const collection = database.collection('note');
+        const data = await collection.find().toArray();
+        res.send(data);
+    }catch(err){
+        res.send(err)
+    }
+})
+app.put('/note', async (req, res) => {
+    try{
+        const note = { _id , text } = req.body;
+        const objId = new ObjectId(note._id)
+        const collection = database.collection('note');
+        const data = await collection.find({'_id': objId}).toArray();
+        const result = await collection.updateOne({_id: objId}, {$set : {text: note.text}});
+        res.send(result)
+    } catch(err) {
+        res.send(err)
+    }
+})
+app.delete('/note/:id', async (req, res) => {
+    try{
+        const deleteId = req.params.id;
+        const objId = new ObjectId(deleteId);
+        const collection = database.collection('note');
+        const result = await collection.deleteOne({_id: objId})
+        res.send(result)
+    }catch(err){
+        res.send(err)
+    }
+})
 app.put('/summ', async (req, res) => {
     try{
         const { _id } = req.body;
