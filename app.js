@@ -118,10 +118,10 @@ app.put('/summ', async (req, res) => {
         const { _id } = req.body;
         const objId = new ObjectId(_id);
         const collection = database.collection('note');
-        // const data = await collection.find({'_id': objId}).toArray();
-        // data[0].text // --> Send text to a free text model and save it in the summ field
-        const summ = 'the summary of the text should be saved here';
-        const keywords = 'Keywords should be stored here'
+        const data = await collection.find({'_id': objId}).toArray();
+        const aiResult = await summarizeText(data[0].text);
+        const summ = aiResult.summary;
+        const keywords = aiResult.keywords;
         const result = await collection.updateOne(
             { _id: objId },
             { $set: { summ: summ, keywords: keywords } }
@@ -131,38 +131,6 @@ app.put('/summ', async (req, res) => {
         res.send(err)
     }
 })
-
-async function testAI() {
-
-    try {
-
-        const text = `
-            Node.js is a JavaScript runtime environment
-            that allows developers to build server-side applications.
-
-            MongoDB is a NoSQL database that stores data
-            in flexible JSON-like documents.
-
-            Developers often use Node.js and MongoDB together
-            to build RESTful APIs and web applications.
-        `;
-
-        const result = await summarizeText(text);
-
-        console.log('Summary:');
-        console.log(result.summary);
-
-        console.log('Keywords:');
-        console.log(result.keywords);
-
-    } catch (err) {
-
-        console.error('AI Error:', err);
-
-    }
-}
-
-testAI();
 
 const port = process.env.PORT;
 app.listen(port, () => {
